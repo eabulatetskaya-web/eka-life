@@ -44,7 +44,10 @@ function buildSidebar() {
 
   const current = location.pathname.split('/').pop() || 'index.html';
 
-  let html = '<div class="nav-title">Разделы</div>';
+  // НОВОЕ: Кнопка случайной заметки
+  let html = `<button class="search-btn random-note-btn" onclick="openRandomNote()" title="Перейти к случайной заметке">🎲 Случайная заметка</button>`;
+
+  html += '<div class="nav-title">Разделы</div>';
   html += NAV_ITEMS.map(item =>
     `<a href="${item.href}"${item.href === current ? ' class="active"' : ''}>${item.icon} ${item.label}</a>`
   ).join('');
@@ -62,6 +65,19 @@ function buildSidebar() {
       </a>`
     ).join('');
   }
+}
+
+// НОВОЕ: Функция перехода на случайную заметку
+function openRandomNote() {
+  const notes = [
+    'note.html', 
+    'note-stack.html', 
+    'note-f1.html', 
+    'note-tea.html', 
+    'note-books.html'
+  ];
+  const randomUrl = notes[Math.floor(Math.random() * notes.length)];
+  window.location.href = randomUrl;
 }
 
 /* =========================================================
@@ -342,11 +358,27 @@ function openTgPost(id) {
   const body = document.getElementById('tgModalBody');
   if (!post || !overlay || !body) return;
 
-  const imagesHtml = post.images && post.images.length
-    ? `<div class="post-images ${post.images.length === 1 ? 'single' : ''}">
-        ${post.images.map(t => `<div class="post-image">${escapeHtml(t)}</div>`).join('')}
-       </div>`
-    : '';
+  const isImageUrl = (str) => /\.(jpeg|jpg|gif|png|webp)$/i.test(str) || str.startsWith('http');
+
+  let mediaHtml = '';
+  if (post.images && post.images.length) {
+    const validMedia = post.images.map(img => {
+      if (isImageUrl(img)) {
+        return `<img src="${escapeHtml(img)}" alt="Пост" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">`;
+      } else {
+        const icon = img === 'Аудио' ? '🎵' : '📎';
+        return `<div class="post-image" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                  <span style="font-size:2rem;">${icon}</span>
+                  <span>${escapeHtml(img)}</span>
+                </div>`;
+      }
+    });
+
+    mediaHtml = `<div class="post-images ${post.images.length === 1 ? 'single' : ''}">
+                    ${validMedia.join('')}
+                 </div>`;
+  }
+
   const reactionsHtml = post.reactions && post.reactions.length
     ? `<div class="post-reactions">
         ${post.reactions.map(r => `<span class="reaction">${r.emoji} ${r.count}</span>`).join('')}
@@ -355,7 +387,7 @@ function openTgPost(id) {
 
   body.innerHTML = `
     <div class="post-text">${escapeHtml(post.text)}</div>
-    ${imagesHtml}
+    ${mediaHtml}
     ${reactionsHtml}
     <div class="post-meta">
       <span>🕐 ${post.date}</span>
