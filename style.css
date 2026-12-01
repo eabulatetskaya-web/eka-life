@@ -563,3 +563,31 @@ footer a { color: var(--accent); text-decoration: none; }
   color: #fff;
   transform: translateY(-1px);
 }
+
+/* =========================================================
+   READING PROGRESS BAR (ПОЛОСА ПРОГРЕССА)
+   ========================================================= */
+.reading-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 9999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.1s ease-out;
+  box-shadow: 0 1px 3px rgba(74,144,226,0.3); /* Легкая тень для объема */
+}
+
+/* В темной теме сделаем полоску чуть светлее для контраста */
+html[data-theme="dark"] .reading-progress-bar {
+  background: var(--accent-2);
+  box-shadow: 0 1px 3px rgba(139,122,214,0.3);
+}
