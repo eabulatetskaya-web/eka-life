@@ -44,7 +44,6 @@ function buildSidebar() {
 
   const current = location.pathname.split('/').pop() || 'index.html';
 
-  // НОВОЕ: Кнопка случайной заметки
   let html = `<button class="search-btn random-note-btn" onclick="openRandomNote()" title="Перейти к случайной заметке">🎲 Случайная заметка</button>`;
 
   html += '<div class="nav-title">Разделы</div>';
@@ -67,7 +66,6 @@ function buildSidebar() {
   }
 }
 
-// НОВОЕ: Функция перехода на случайную заметку
 function openRandomNote() {
   const notes = [
     'note.html', 
@@ -472,6 +470,33 @@ function updateSelection(results) {
 }
 
 /* =========================================================
+   ПОЛОСА ПРОГРЕССА ЧТЕНИЯ (НОВОЕ)
+   ========================================================= */
+function initReadingProgress() {
+  // Создаем контейнер и полосу
+  const container = document.createElement('div');
+  container.className = 'reading-progress-container';
+  
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress-bar';
+  bar.id = 'readingProgressBar';
+  
+  container.appendChild(bar);
+  document.body.appendChild(container);
+
+  // Обновляем ширину полосы при скролле
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    
+    if (docHeight > 0) {
+      const progress = (scrollTop / docHeight) * 100;
+      bar.style.width = `${progress}%`;
+    }
+  }, { passive: true });
+}
+
+/* =========================================================
    ИНИЦИАЛИЗАЦИЯ
    ========================================================= */
 ready(() => {
@@ -479,6 +504,7 @@ ready(() => {
   buildSidebar();
   buildOverlays();
   buildScrollTop();
+  initReadingProgress(); // <-- Запускаем полосу прогресса
 
   searchOverlay = document.getElementById('searchOverlay');
   searchInput = document.getElementById('searchInput');
