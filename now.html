@@ -64,12 +64,6 @@
   text-align: center; padding: 16px;
 }
 .now-cover.has-image { color: transparent; }
-.now-cover.with-emoji {
-  font-size: 4rem;
-  color: var(--accent);
-  opacity: 0.85;
-}
-.now-cover span { opacity: 0.5; }
 .now-body {
   padding: 18px 20px 20px;
   display: flex; flex-direction: column; flex: 1;
@@ -88,7 +82,8 @@
   background: var(--bg); color: var(--muted);
   align-self: flex-start;
 }
-/* Широкая карточка для "В фокусе" */
+
+/* Стили для блока "В фокусе" (тизер) */
 .now-focus {
   background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-2-soft) 100%);
   border-radius: 20px;
@@ -99,10 +94,12 @@
 .now-focus .nf-cover {
   width: 260px;
   flex-shrink: 0;
-  background-size: cover;
-  background-position: center;
-  background-color: var(--accent-soft);
-  position: relative;
+  background: var(--accent-soft); /* Фон для эмодзи */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  opacity: 0.8;
 }
 .now-focus .nf-content {
   flex: 1;
@@ -127,6 +124,7 @@
   font-size: 0.98rem; color: var(--text);
   line-height: 1.6;
 }
+
 @media (max-width: 860px) {
   .now-hero h1 { font-size: 1.9rem; }
   .now-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -163,6 +161,7 @@
       <h2>Читаю</h2>
     </div>
     <div class="now-grid">
+      
       <div class="now-card-item">
         <div class="now-cover has-image" style="background-image: url('img/metro.jpg');"></div>
         <div class="now-body">
@@ -174,7 +173,7 @@
       </div>
       
       <div class="now-card-item">
-        <div class="now-cover has-image" style="background-image: url('img/verne.jpg');"></div>
+        <div class="now-cover has-image" style="background-image: url('img/20000-leagues.jpg');"></div>
         <div class="now-body">
           <div class="now-title">20 000 лье под водой</div>
           <div class="now-author">Жюль Верн</div>
@@ -184,7 +183,7 @@
       </div>
 
       <div class="now-card-item">
-        <div class="now-cover has-image" style="background-image: url('img/avemaria.jpg');"></div>
+        <div class="now-cover has-image" style="background-image: url('img/project-hail-mary.jpg');"></div>
         <div class="now-body">
           <div class="now-title">Проект «Аве Мария»</div>
           <div class="now-author">Энди Вейер</div>
@@ -202,6 +201,7 @@
           <span class="now-tag">📖 книга</span>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -212,6 +212,7 @@
       <h2>Смотрю</h2>
     </div>
     <div class="now-grid">
+
       <div class="now-card-item">
         <div class="now-cover has-image" style="background-image: url('img/rick-and-morty.jpg');"></div>
         <div class="now-body">
@@ -223,7 +224,7 @@
       </div>
       
       <div class="now-card-item">
-        <div class="now-cover has-image" style="background-image: url('img/matahari.jpg');"></div>
+        <div class="now-cover has-image" style="background-image: url('img/mata-hari.jpg');"></div>
         <div class="now-body">
           <div class="now-title">Мата Хари</div>
           <div class="now-author">Сериал</div>
@@ -241,6 +242,7 @@
           <span class="now-tag">🎥 подкаст</span>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -251,6 +253,7 @@
       <h2>Пробую</h2>
     </div>
     <div class="now-grid">
+
       <div class="now-card-item">
         <div class="now-cover has-image" style="background-image: url('img/coding.jpg');"></div>
         <div class="now-body">
@@ -270,6 +273,7 @@
           <span class="now-tag">🤸‍♀️ спорт</span>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -280,6 +284,7 @@
       <h2>Планирую</h2>
     </div>
     <div class="now-grid">
+
       <div class="now-card-item">
         <div class="now-cover has-image" style="background-image: url('img/saratov.jpg');"></div>
         <div class="now-body">
@@ -289,21 +294,23 @@
           <span class="now-tag">🎄 Новый год</span>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- В ФОКУСЕ -->
+  <!-- В ФОКУСЕ (ТИЗЕР) -->
   <section class="now-section">
     <div class="now-section-head">
       <div class="ns-icon">🎯</div>
       <h2>В фокусе</h2>
     </div>
     <div class="now-focus">
-      <div class="nf-cover" style="background-image: url('img/career.jpg');"></div>
+      <!-- Заглушка вместо картинки -->
+      <div class="nf-cover">🤫</div>
       <div class="nf-content">
-        <div class="nf-label">Смена деятельности</div>
-        <div class="nf-title">Перехожу в продажи</div>
-        <div class="nf-desc">Меняю не компанию, а род деятельности. Ухожу из маркетинга в продажи — это новый вызов, новая область, где нужно много учиться. Немного страшно и очень интересно.</div>
+        <div class="nf-label">Скоро</div>
+        <div class="nf-title">Готовлю кое-что новое</div>
+        <div class="nf-desc">Пока держу всё в секрете, но совсем скоро всё расскажу. Это будет что-то важное и интересное. Следите за обновлениями!</div>
       </div>
     </div>
   </section>
